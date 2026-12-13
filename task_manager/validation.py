@@ -6,18 +6,24 @@ MAX_DESCRIPTION_LENGTH = 500
 
 def validate_task_title(title):
     """Return True if the title is valid, otherwise raise ValueError."""
-    if not isinstance(title, str) or not title.strip():
+    if not isinstance(title, str):
+        raise ValueError("Title must be text.")
+    title = title.strip()
+    if len(title) == 0:
         raise ValueError("Title cannot be empty.")
-    if len(title.strip()) > MAX_TITLE_LENGTH:
+    if len(title) > MAX_TITLE_LENGTH:
         raise ValueError(f"Title cannot be longer than {MAX_TITLE_LENGTH} characters.")
     return True
 
 
 def validate_task_description(description):
     """Return True if the description is valid, otherwise raise ValueError."""
-    if not isinstance(description, str) or not description.strip():
+    if not isinstance(description, str):
+        raise ValueError("Description must be text.")
+    description = description.strip()
+    if len(description) == 0:
         raise ValueError("Description cannot be empty.")
-    if len(description.strip()) > MAX_DESCRIPTION_LENGTH:
+    if len(description) > MAX_DESCRIPTION_LENGTH:
         raise ValueError(
             f"Description cannot be longer than {MAX_DESCRIPTION_LENGTH} characters."
         )
